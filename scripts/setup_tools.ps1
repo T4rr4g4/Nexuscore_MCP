@@ -111,7 +111,7 @@ function Install-AnalysisTool {
 Install-AnalysisTool "https://download.sysinternals.com/files/SysinternalsSuite.zip" "Sysinternals.zip" "Sysinternals"
 
 # --- Detect It Easy (DIE) ---
-$dieUrl = "https://github.com/horsicq/DIE-engine/releases/download/3.09/die_win64_portable_3.09.zip"
+$dieUrl = "https://github.com/horsicq/DIE-engine/releases/download/3.09/die_win64_portable_3.09_x64.zip"
 Install-AnalysisTool $dieUrl "die.zip" "DetectItEasy"
 
 # --- Mandiant Capa ---

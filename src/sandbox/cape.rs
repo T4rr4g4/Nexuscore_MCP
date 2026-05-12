@@ -64,14 +64,29 @@ impl CapeClient {
 
         // Extract Task ID
         let json: Value = resp.json().await?;
-        let task_id = json["task_id"].as_u64().context("No task_id in response")?;
+        // let task_id = json["task_id"].as_u64().context("No task_id in response")?;
+        if json["error"].as_bool().unwrap_or(false) {
+            bail!(
+                "CAPE submission failed: {}",
+                json["error_value"]
+                    .as_str()
+                    .unwrap_or("unknown CAPE API error")
+            );
+        }
+
+        let task_id = json["data"]["task_ids"]
+            .as_array()
+            .and_then(|arr| arr.first())
+            .and_then(|v| v.as_u64())
+            .context("No data.task_ids[0] in CAPE response")?;
 
         Ok(task_id)
     }
 
     /// 2. Wait for analysis (Polling)
     pub async fn wait_for_analysis(&self, task_id: u64, timeout_secs: u64) -> Result<String> {
-        let url = format!("{}/tasks/view/{}/", self.base_url, task_id);
+        // let url = format!("{}/tasks/view/{}/", self.base_url, task_id);
+        let url = format!("{}/tasks/status/{}/", self.base_url, task_id);
         let start = std::time::Instant::now();
 
         loop {
@@ -83,7 +98,8 @@ impl CapeClient {
             if resp.status().is_success() {
                 let json: Value = resp.json().await?;
                 // Status path might vary by CAPE version, usually task.status
-                let status = json["task"]["status"].as_str().unwrap_or("unknown");
+                // let status = json["task"]["status"].as_str().unwrap_or("unknown");
+                let status = json["data"].as_str().unwrap_or("unknown");
 
                 match status {
                     "reported" => return Ok("reported".to_string()),
@@ -101,7 +117,8 @@ impl CapeClient {
 
     /// 3. Get Report
     pub async fn get_report(&self, task_id: u64) -> Result<Value> {
-        let url = format!("{}/tasks/report/{}/", self.base_url, task_id);
+        // let url = format!("{}/tasks/report/{}/", self.base_url, task_id);
+        let url = format!("{}/tasks/get/report/{}/json/", self.base_url, task_id);
         let resp = self.client.get(&url).send().await?;
 
         let report: Value = resp.json().await?;
