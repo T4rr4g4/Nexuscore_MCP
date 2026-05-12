@@ -35,10 +35,10 @@ else {
 Write-Host "[*] Installing base utilities & Dev Tools..." -ForegroundColor Cyan
 # choco install -y git python 7zip.install wireshark rust visualcpp-build-tools llvm
 choco install -y git python 7zip.install wireshark rustup.install visualstudio2022buildtools visualstudio2022-workload-vctools llvm
-refreshenv
-rustup toolchain install stable-x86_64-pc-windows-msvc
-rustup default stable-x86_64-pc-windows-msvc
-rustup component add rust-src
+# refreshenv
+# rustup toolchain install stable-x86_64-pc-windows-msvc
+# rustup default stable-x86_64-pc-windows-msvc
+# rustup component add rust-src
 
 # Set LIBCLANG_PATH for frida-sys
 $llvmPath = "C:\Program Files\LLVM\bin"
