@@ -33,7 +33,12 @@ else {
 
 # 2. Install Base Utilities & Development Tools via Chocolatey
 Write-Host "[*] Installing base utilities & Dev Tools..." -ForegroundColor Cyan
-choco install -y git python 7zip.install wireshark rust visualcpp-build-tools llvm
+# choco install -y git python 7zip.install wireshark rust visualcpp-build-tools llvm
+choco install -y git python 7zip.install wireshark rustup.install visualstudio2022buildtools visualstudio2022-workload-vctools llvm
+refreshenv
+rustup toolchain install stable-x86_64-pc-windows-msvc
+rustup default stable-x86_64-pc-windows-msvc
+rustup component add rust-src
 
 # Set LIBCLANG_PATH for frida-sys
 $llvmPath = "C:\Program Files\LLVM\bin"
@@ -45,7 +50,7 @@ if (Test-Path $llvmPath) {
 
 # --- Frida DevKit Setup ---
 Write-Host "[*] Setting up Frida DevKit..." -ForegroundColor Cyan
-$fridaVersion = "16.5.11"
+$fridaVersion = "17.9.8"
 $fridaUrl = "https://github.com/frida/frida/releases/download/$fridaVersion/frida-core-devkit-$fridaVersion-windows-x86_64.tar.xz"
 $fridaZip = Join-Path $toolsDir "frida-devkit.tar.xz"
 $fridaDir = Join-Path $toolsDir "FridaDevKit"
@@ -115,15 +120,15 @@ $dieUrl = "https://github.com/horsicq/DIE-engine/releases/download/3.09/die_win6
 Install-AnalysisTool $dieUrl "die.zip" "DetectItEasy"
 
 # --- Mandiant Capa ---
-$capaUrl = "https://github.com/mandiant/capa/releases/download/v7.0.1/capa-v7.0.1-windows.zip"
+$capaUrl = "https://github.com/mandiant/capa/releases/download/v7.4.0/capa-v7.4.0-windows.zip"
 Install-AnalysisTool $capaUrl "capa.zip" "Capa"
 
 # --- Mandiant Floss ---
-$flossUrl = "https://github.com/mandiant/flare-floss/releases/download/v3.0.1/floss-v3.0.1-windows.zip"
+$flossUrl = "https://github.com/mandiant/flare-floss/releases/download/v3.1.1/floss-v3.1.1-windows.zip"
 Install-AnalysisTool $flossUrl "floss.zip" "Floss"
 
 # --- PE-Sieve (Injection Detection) ---
-$pesieveUrl = "https://github.com/hasherezade/pe-sieve/releases/download/v0.3.9/pe-sieve64.zip"
+$pesieveUrl = "https://github.com/hasherezade/pe-sieve/releases/download/v0.4.1.1/pe-sieve64.zip"
 Install-AnalysisTool $pesieveUrl "pesieve.zip" "PE-Sieve"
 
 # --- WinDbg / Debugging Tools for Windows (cdb.exe) ---
